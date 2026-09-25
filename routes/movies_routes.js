@@ -72,7 +72,7 @@ router.post('/', async (req, res, next) => {
 router.put('/:id', async (req, res, next) => {
   try {
     const { id } = req.params;
-    const updatedMovie = await Movie.findByIdAndUpdate(id, req.body, { new: true });
+    const updatedMovie = await Movie.findByIdAndUpdate(id, req.body, { new: true , runValidators: true});
     if (!updatedMovie) return res.status(404).json({ message: 'Película no encontrada' });
     return res.status(200).json(updatedMovie);
   } catch (err) {
